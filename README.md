@@ -1,15 +1,19 @@
 # PHP 8.5 for Synology DSM 7 (Web Station backend)
 
-Unofficial package of **PHP 8.5.13** for Synology NAS running **DSM 7.1 or newer**. After you install it,
+Unofficial package of **PHP 8.5.14** for Synology NAS running **DSM 7.1 or newer**. After you install it,
 **PHP 8.5** appears in Web Station next to Synology's own PHP versions, and you can switch the
 extensions on and off per profile, the same way as with Synology's PHP.
 
-Current release: **8.5.13-1** · Author: [dev-valley](https://github.com/dev-valley/)
+Current release: **8.5.14-1** · Author: [dev-valley](https://github.com/dev-valley/)
 
 **Download:** [github.com/dev-valley/php85-spk/releases/latest](https://github.com/dev-valley/php85-spk/releases/latest)
 (all versions: [Releases](https://github.com/dev-valley/php85-spk/releases))
 
 > Not affiliated with or supported by Synology. Use at your own risk, and keep a backup.
+
+**Looking for PHP 8.6?** It's a separate package, **php86**, in its own repository:
+[dev-valley/php86-spk-for-synology](https://github.com/dev-valley/php86-spk-for-synology). It installs alongside php85, so you can
+move sites to PHP 8.6 one Web Station profile at a time.
 
 ## Which file for which NAS
 
@@ -20,9 +24,9 @@ Package Center refuses a package built for the wrong architecture. Download the 
 
 | File | CPU | Platforms | Example models |
 |---|---|---|---|
-| `php85_x64-7.1_8.5.13-1.spk` | Intel / AMD 64-bit | apollolake, avoton, braswell, broadwell(nk/nkv2/ntbap), bromolow, cedarview, denverton, epyc7002/7003(ntb), geminilake(nk), grantley, icelaked, kvmx64, purley, r1000(nk), v1000(nk) | DS918+, DS920+, DS720+, DS923+, DS1517+, DS1621+, DS1821+, DS224+, DS423+, RS-series, Virtual DSM |
-| `php85_aarch64-7.1_8.5.13-1.spk` | ARMv8 64-bit | rtd1296, rtd1619b, armada37xx | DS118, DS218, DS418, DS124, DS223, DS223j, DS423, DS120j, DS220j, DS420j |
-| `php85_armv7-7.1_8.5.13-1.spk` | ARMv7 32-bit | alpine, alpine4k, armada370, armada375, armada38x, armadaxp, monaco | DS216j, DS218j, DS418j, DS416, DS216play, DS215j |
+| `php85_x64-7.1_8.5.14-1.spk` | Intel / AMD 64-bit | apollolake, avoton, braswell, broadwell(nk/nkv2/ntbap), bromolow, cedarview, denverton, epyc7002/7003(ntb), geminilake(nk), grantley, icelaked, kvmx64, purley, r1000(nk), v1000(nk) | DS918+, DS920+, DS720+, DS923+, DS1517+, DS1621+, DS1821+, DS224+, DS423+, RS-series, Virtual DSM |
+| `php85_aarch64-7.1_8.5.14-1.spk` | ARMv8 64-bit | rtd1296, rtd1619b, armada37xx | DS118, DS218, DS418, DS124, DS223, DS223j, DS423, DS120j, DS220j, DS420j |
+| `php85_armv7-7.1_8.5.14-1.spk` | ARMv7 32-bit | alpine, alpine4k, armada370, armada375, armada38x, armadaxp, monaco | DS216j, DS218j, DS418j, DS416, DS216play, DS215j |
 
 Model names are examples only. The platform name is what decides.
 
@@ -38,11 +42,11 @@ Model names are examples only. The platform name is what decides.
 **ARM packages:** built from the same recipe, but **not tested on real hardware**, so consider them
 beta. Feedback is welcome.
 
-SHA-256 (also attached to the release as `SHA256SUMS-8.5.13-1.txt`):
+SHA-256 (also attached to the release as `SHA256SUMS-8.5.14-1.txt`):
 ```
-1d007a5a0c86a1550eff951532741e94697f1477ec081a024047f07341f758ef  php85_x64-7.1_8.5.13-1.spk
-e42655c32daddc14575f0ca6733f6147f3fc786902a265514174d0580158b412  php85_aarch64-7.1_8.5.13-1.spk
-ed19a13e3858e8438fc804ae9e6c36964d775c103e848d06dc7759b78560bb85  php85_armv7-7.1_8.5.13-1.spk
+336c9ed2ea76884324123ba065d5c63157c1b81126f66719cb605d87cb049c1e  php85_x64-7.1_8.5.14-1.spk
+add7b43bebd76c85b0949cb5beed9fb0e5da7a8783c2bf921fe72be2b283de74  php85_aarch64-7.1_8.5.14-1.spk
+345e3124cb642dcd36873129ddea50d87f91f6f23c6077e71fe6bb67077bb41d  php85_armv7-7.1_8.5.14-1.spk
 ```
 
 ## Installation
@@ -155,6 +159,10 @@ runs as fast as Synology's PHP 8.4.27, within measurement noise (about 2.4–2.6
 
 ## Changelog
 
+- **8.5.14-1:** PHP 8.5.14, a security release fixing 15 CVEs (among them a MySQL string escaping bypass with the gb18030 charset (SQL injection), a shell escaping bypass
+  with legacy charsets (command injection), mysqlnd over-reads, OPcache and JIT crashes, and SOAP WSDL crashes).
+  See the official [PHP 8.5.14 changelog](https://www.php.net/ChangeLog-8.php#8.5.14). Extensions,
+  bundled libraries, Web Station integration and the supervised PHP-FPM are unchanged from 8.5.13-1.
 - **8.5.13-1:** PHP 8.5.13, a security release fixing 18 CVEs (among them use-after-free bugs that can
   lead to remote code execution, PHP-FPM request smuggling and privilege escalation, PHP-CGI PATH_INFO
   memory corruption, and session, SOAP and PHAR issues). See the official
